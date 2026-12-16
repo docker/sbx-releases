@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security and vulnerabilities
+    url: https://github.com/docker/sbx-releases/blob/main/SECURITY.md
+    about: Report security issues privately to the Docker security team. Do not use the public issue tracker.
+  - name: Questions and discussions
+    url: https://github.com/docker/sbx-releases/discussions/new/choose
+    about: Ask a question or start a discussion.
+  - name: Documentation and troubleshooting
+    url: https://docs.docker.com/ai/sandboxes/troubleshooting/
+    about: Common problems and how to resolve them.

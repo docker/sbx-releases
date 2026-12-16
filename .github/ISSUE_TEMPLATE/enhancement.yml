@@ -1,0 +1,39 @@
+name: Enhancement suggestion
+description: Suggest an improvement or a new capability for Docker Sandboxes (sbx)
+type: "Enhancement"
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Enhancement description
+      description: What is missing or could be better, and what it would let you do.
+      placeholder: |
+        ## Problem
+        What are you trying to do, and what gets in the way today?
+
+        ## Suggested behaviour
+        How would you expect to use it? A sample command helps.
+        ```console
+        $ sbx ...
+        ```
+
+        ## Workaround
+        What you do today instead, if anything.
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where it applies
+      multiple: true
+      options:
+        - Local sandboxes
+        - Cloud sandboxes
+        - Kits and templates
+        - Network policy and governance
+        - Secrets and sign-in
+        - MCP
+        - CLI or TUI
+        - Documentation
+    validations:
+      required: false
