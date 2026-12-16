@@ -139,7 +139,7 @@ Explore community projects and resources in [awesome-docker-sbx](https://github.
 # Feedback
 
 If you run into issues or have feedback, please
-[open an issue](https://github.com/docker/sbx-releases/issues) on this repository.
+[open an issue](https://github.com/docker/sbx-releases/issues/new/choose) on this repository.
 
 # Learn more
 

@@ -1,0 +1,111 @@
+name: Bug report
+description: Report something in Docker Sandboxes (sbx) that does not work as expected
+type: "Bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        If this is a security issue, do not open a public issue. Email [security@docker.com](mailto:security@docker.com) instead, as described in the [security policy](https://github.com/docker/sbx-releases/blob/main/SECURITY.md).
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug report
+      description: What went wrong, what you expected, and how to make it happen again.
+      placeholder: |
+        ## Bug description
+        What is going wrong? What did you expect to happen instead?
+
+        ## Reproduction steps
+        The exact commands you ran, in order, and the output you got.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Host platform
+      description: The machine where you run sbx.
+      multiple: false
+      options:
+        - macOS
+        - Windows
+        - Windows (WSL)
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where the sandbox runs
+      multiple: false
+      options:
+        - Local
+        - Cloud (sbx --cloud)
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      description: The agent running in the sandbox, if the problem involves one.
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - Copilot
+        - Cursor
+        - Devin
+        - Docker Agent
+        - Droid
+        - Kiro
+        - OpenCode
+        - Shell (no agent)
+        - Other or custom kit
+    validations:
+      required: false
+  - type: textarea
+    id: version
+    attributes:
+      label: Version information
+      description: Paste the output of `sbx version`.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Did this work in an earlier version?
+      multiple: false
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: last-good-version
+    attributes:
+      label: Last version where it worked
+      placeholder: "0.55.0"
+    validations:
+      required: false
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Run `sbx diagnose --format github-issue` and paste the result. It checks your installation and prints a summary made for GitHub issues. See [Run diagnostics](https://docs.docker.com/ai/sandboxes/troubleshooting/#run-diagnostics).
+    validations:
+      required: false
+  - type: input
+    id: diagnostics-id
+    attributes:
+      label: Diagnostics ID
+      description: |
+        Optional. `sbx diagnose --upload` sends a diagnostics bundle to Docker and prints an ID. Review what the bundle contains before you confirm the upload.
+    validations:
+      required: false
